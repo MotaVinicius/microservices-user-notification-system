@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css"
+        integrity="sha512-2SwdPD6INVrV/lHTZbO2nodKhrnDdJK9/kg2XD1r9uGqPo1cUbujc+IYdlYdEErWNu69gVcYgdxlmVmzTWnetw=="
+        crossorigin="anonymous" referrerpolicy="no-referrer" />
+    <link rel="stylesheet" href="style.css">
+    <link rel="icon" href="./icons8-nova-mensagem-96.png" type="image/png">
+    <title>NEWSLETTER</title>
+</head>
+<body>
+    <header class="topbar">
+        <div class="topbar-left">
+            <span class="logo">TecTech</span>
+        </div>
+        <div class="topbar-center">
+            <a href="#">Home</a>
+            <a href="#">Sobre</a>
+            <a href="#">Contato</a>
+        </div>
+        <div class="topbar-left">
+            
+        </div>
+    </header>
+
+    <div class="container-carrossel">
+        <div class="content">
+            <h1>Bem-vindo à TecTech!</h1>
+            <p>Fique por dentro das últimas novidades em tecnologia. Inscreva-se na nossa newsletter e receba conteúdos exclusivos, dicas e atualizações diretamente no seu e-mail.</p>
+            <div class="carrossel-space">
+                <div class="carrossel">
+                    <div class="carrossel-item">
+                        <img src="./Carrossel/tech1.png" alt="Imagem 1">
+                    </div>
+                    <div class="carrossel-item">
+                        <img src="./Carrossel/tech2.png" alt="Imagem 2">
+                    </div>
+                    <div class="carrossel-item">
+                        <img src="./Carrossel/tech3.png" alt="Imagem 3">
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <div class="container-newsletter">
+        <form id="userForm">
+            <h2>Se inscreva na nossa Newsletter</h2>
+            <div class="input-box">
+                <input type="text" id="name" placeholder="Nome Completo" required><br><br>
+                <i class="fa-solid fa-user"></i>
+            </div>
+            <div class="input-box">
+                <input type="email" id="email" placeholder="Endereço de E-mail" required><br><br>
+                <i class="fa-solid fa-envelope"></i>
+            </div>
+            <button type="submit" class="cadastrar">Cadastrar</button>
+        </form>
+
+        <p id="response"></p>
+    </div>
+
+    <script>
+        document.getElementById("userForm").addEventListener("submit", async function(e) {
+            e.preventDefault();
+
+            const name = document.getElementById("name").value;
+            const email = document.getElementById("email").value;
+
+            const response = await fetch("http://localhost:8081/users", {
+                method: "POST",
+                headers: {
+                    "Content-Type": "application/json"
+                },
+                body: JSON.stringify({
+                    name: name,
+                    email: email
+                })
+            });
+
+            if (response.ok) {
+                mostrarMensagem("Usuário cadastrado!", true);
+                document.getElementById("name").value = "";
+                document.getElementById("email").value = "";
+            } else {
+                mostrarMensagem("Erro ao cadastrar.", false);
+            }
+        });
+
+        // Carrossel
+        const carrossel = document.querySelector('.carrossel');
+        const items = document.querySelectorAll('.carrossel-item');
+
+        let index = 0;
+
+        function moverCarrossel() {
+            index++;
+
+        if (index >= items.length) {
+            index = 0;
+        }
+
+        carrossel.style.transform = `translateX(-${index * 100}%)`;
+        }
+
+        setInterval(moverCarrossel, 3000); // troca a cada 3s
+
+        //Show response
+
+        function mostrarMensagem(texto, sucesso = true) {
+            const el = document.getElementById("response");
+
+            el.innerText = texto;
+            el.style.color = sucesso ? "green" : "red";
+
+            // mostra
+            el.classList.add("show");
+
+            // esconde depois de 3s
+            setTimeout(() => {
+                el.classList.remove("show");
+            }, 3000);
+}
+
+    </script>
+
+</body>
+</html>
